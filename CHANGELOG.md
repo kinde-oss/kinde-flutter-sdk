@@ -44,7 +44,7 @@
 
 ### Added
 
-- `configureLogging({required bool enabled})` static method on `KindeFlutterSdk` to toggle SDK logging at runtime
+- `configureLogging({required bool enabled})` static method on `KindeFlutterSDK` to toggle SDK logging at runtime
 - `KindeEndSessionRequest` class for customizing logout/end-session requests
 - Automatic refresh-token interceptor improvements for more reliable token renewal
 
