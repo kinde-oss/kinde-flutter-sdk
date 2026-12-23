@@ -11,6 +11,12 @@ abstract class WebUtils {
 
   static String? get getOriginUrl => window.location.origin;
 
+  /// Changes the address bar without loading a page or adding a history
+  /// entry. The history state is kept, because Flutter's router stores its
+  /// own data there.
+  static void replaceUrl(String url) =>
+      window.history.replaceState(window.history.state, '', url);
+
   static String get temporaryDirectory =>
       window.localStorage.getItem('temporary_directory') ?? "";
 

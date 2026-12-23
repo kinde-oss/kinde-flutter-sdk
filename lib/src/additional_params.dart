@@ -15,6 +15,9 @@ enum Parameter {
   invitationCode("invitation_code"),
   isInvitation("is_invitation"),
   supportsReauth("supports_reauth"),
+  acrValues("acr_values"),
+  maxAge("max_age"),
+  nonce("nonce"),
   reauthState("reauth_state");
 
   const Parameter(this.value);
@@ -126,6 +129,17 @@ class InternalAdditionalParameters extends BaseAdditionalParameters {
   bool? createOrg;
   String? orgName;
   bool? supportsReauth;
+
+  /// Step-up: the authentication context to ask for, sent as `acr_values`.
+  String? acrValues;
+
+  /// Step-up: the oldest acceptable authentication, in seconds, sent as
+  /// `max_age`.
+  int? maxAge;
+
+  /// The nonce the ID token has to carry. Sent as a query parameter on web.
+  /// On Android, iOS and macOS it is given to the request builder instead.
+  String? nonce;
   String? reauthState;
 
   InternalAdditionalParameters(
@@ -202,6 +216,15 @@ class InternalAdditionalParameters extends BaseAdditionalParameters {
     if (reauthState != null) {
       result[Parameter.reauthState.name] = reauthState!;
     }
+    if (acrValues != null) {
+      result[Parameter.acrValues.name] = acrValues!;
+    }
+    if (maxAge != null) {
+      result[Parameter.maxAge.name] = maxAge!.toString();
+    }
+    if (nonce != null) {
+      result[Parameter.nonce.name] = nonce!;
+    }
     return result;
   }
 
@@ -210,6 +233,7 @@ class InternalAdditionalParameters extends BaseAdditionalParameters {
     final dict = toWebParams();
     dict.remove(Parameter.scope.name);
     dict.remove(Parameter.prompt.name);
+    dict.remove(Parameter.nonce.name);
     return dict;
   }
 }

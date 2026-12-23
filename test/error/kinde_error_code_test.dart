@@ -4,8 +4,8 @@ import 'package:kinde_flutter_sdk/src/error/kinde_error.dart';
 void main() {
   group('KindeErrorCode Enum', () {
     group('Basic Enum Properties', () {
-      test('should have exactly 18 error codes', () {
-        expect(KindeErrorCode.values.length, 18);
+      test('should have exactly 22 error codes', () {
+        expect(KindeErrorCode.values.length, 22);
       });
 
       test('should convert camelCase enum names to kebab-case strings', () {

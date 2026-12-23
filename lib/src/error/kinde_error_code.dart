@@ -27,6 +27,12 @@ enum KindeErrorCode {
   userCanceled,
   loginLinkExpired,
 
+  // Step-up Authentication Errors
+  unmetAuthenticationRequirements,
+  loginRequired,
+  stepUpNotSupported,
+  stepUpFailed,
+
   // Configuration Errors
   missingConfig,
 
