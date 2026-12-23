@@ -76,6 +76,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   InkWell(
                       onTap: AppStateManager.instance.signOut,
                       child: const Text('Sign out')),
+                  const SizedBox(height: 10),
+                  InkWell(
+                      onTap: AppStateManager.instance.stepUp,
+                      child: const Text('Step up (MFA)')),
+                  ValueListenableBuilder<String?>(
+                    valueListenable: AppStateManager.instance.stepUpMessage,
+                    builder: (context, message, _) => message == null
+                        ? const SizedBox.shrink()
+                        : Text(message, textAlign: TextAlign.end),
+                  ),
                 ],
               ),
             ),
