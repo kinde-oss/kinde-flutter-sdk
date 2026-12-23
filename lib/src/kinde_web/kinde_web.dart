@@ -183,6 +183,11 @@ class KindeWeb {
     }
   }
 
+  /// Forgets a login flow that will not be finished, for example because the
+  /// callback carried an error. Removes the saved request state and code
+  /// verifier.
+  Future<void> abortLoginFlow() => _clear();
+
   Future<void> _clear() async {
     _loginInProgress = false;
     await _kindeSecureStorage.removeAuthRequestState();

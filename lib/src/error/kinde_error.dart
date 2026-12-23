@@ -171,6 +171,29 @@ KindeError _flutterAppAuthExceptionMapper(
     );
   }
 
+  // Kinde's answer to a request that asked for an authentication context.
+  // flutter_appauth carries the OAuth error code in the error details, with
+  // the same value on Android, iOS and macOS.
+  final oauthError = platformException is FlutterAppAuthPlatformException
+      ? platformException.platformErrorDetails.error
+      : (details is Map ? details['error'] : null);
+  final contextErrorCode = switch (oauthError) {
+    'unmet_authentication_requirements' =>
+      KindeErrorCode.unmetAuthenticationRequirements,
+    'login_required' => KindeErrorCode.loginRequired,
+    _ => null,
+  };
+  if (contextErrorCode != null) {
+    final description = platformException is FlutterAppAuthPlatformException
+        ? platformException.platformErrorDetails.errorDescription
+        : null;
+    return KindeError(
+      code: contextErrorCode.code,
+      message: description ?? message,
+      stackTrace: stackTrace,
+    );
+  }
+
   return KindeError(
     code: platformException.code,
     message: platformException.message,

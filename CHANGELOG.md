@@ -10,12 +10,49 @@
   the version 10 storage migration may need to log in again. Applications storing
   other secrets must review upstream migration requirements separately.
 
+### Added
+
+- **Step-up Authentication**: Added `stepUp()` to ask a signed-in user for a
+  stronger (`acr`) or more recent (`maxAge`, in seconds) authentication before a
+  sensitive action without ending the session
+  ([RFC 9470](https://www.rfc-editor.org/rfc/rfc9470)). The returned tokens are
+  checked (same user, requested `acr`, `auth_time`, nonce, issuer and audience)
+  before they replace the stored ones; if the step-up fails or is cancelled, the
+  existing session is left exactly as it was
+- **Authentication Context**: Added `getAuthenticationContext()`,
+  `hasAuthenticationContext()` and `isStepUpSupported()`, with the `AcrValue`
+  enum (`mfa`, `phr`) and the `AuthenticationContext` class (`acr`, `amr`,
+  `authTime`, read from the stored ID token). These checks run on the device and
+  are for UI decisions only: the backend must check `acr` and `auth_time` on the
+  verified access token
+- **Error Codes**: Added `KindeErrorCode.unmetAuthenticationRequirements`,
+  `KindeErrorCode.loginRequired`, `KindeErrorCode.stepUpNotSupported` and
+  `KindeErrorCode.stepUpFailed`
+- **Web Step-up**: `stepUp()` redirects and returns `null` on web, and
+  `completePendingLoginIfNeeded()` now completes a pending web step-up while
+  signed in: it returns `true` if the step-up succeeded and throws a
+  `KindeError` if it failed. A callback without a pending step-up is still
+  ignored while signed in
+
 ### Changed
 
 - Upgraded flutter_appauth to ^12.0.1 and replaced the internal
   KindeEndSessionRequest workaround with upstream EndSessionRequest. Logout still
   omits the ID-token hint and sends client_id and the logout redirect URI.
 - Removed the example's obsolete encryptedSharedPreferences option.
+- **Error Codes**: On Android, iOS and macOS, `KindeError` now reports Kinde's
+  `unmet_authentication_requirements` and `login_required` answers as
+  `KindeErrorCode.unmetAuthenticationRequirements` and
+  `KindeErrorCode.loginRequired` instead of the platform error code
+- **Token Refresh**: Within one isolate, a token refresh that is in flight no
+  longer overwrites the tokens saved by a step-up, and a read of the stored
+  tokens that started before a write or a logout can no longer put the older
+  tokens back in memory. A refresh running in another isolate at the moment a
+  step-up completes can still save the earlier sign-in's tokens
+- **Concurrent Logins**: On Android, iOS and macOS, `login()`, `register()` and
+  `createOrg()` now throw a `KindeError` with `KindeErrorCode.loginInProcess`
+  when another login or step-up is already open, as they already did on web.
+  On Android a second request used to cancel the first and never complete
 
 ## [2.2.0] - 2026-07-17
 

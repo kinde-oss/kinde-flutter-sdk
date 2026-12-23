@@ -8,6 +8,8 @@ abstract class WebUtils {
 
   static String? get getOriginUrl => null;
 
+  static void replaceUrl(String url) {}
+
   static String get temporaryDirectory => "";
 
   static String? getSessionItem(String key) => null;
